@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aarav & Ishita — A Royal Wedding Invitation</title>
+<meta name="description" content="You are invited to the wedding of Aarav & Ishita — February 2027, Udaipur. Invitation crafted by Momentra Creatives.">
+<meta name="theme-color" content="#2a0a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<!-- Shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e3a8"/><stop offset=".5" stop-color="#c9a24e"/><stop offset="1" stop-color="#8d6a24"/>
+    </linearGradient>
+    <symbol id="mandala" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width=".5">
+        <circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="14"/>
+        <g id="pet"><path d="M50 12 C58 26 58 38 50 50 C42 38 42 26 50 12Z"/></g>
+        <use href="#pet" transform="rotate(30 50 50)"/><use href="#pet" transform="rotate(60 50 50)"/>
+        <use href="#pet" transform="rotate(90 50 50)"/><use href="#pet" transform="rotate(120 50 50)"/>
+        <use href="#pet" transform="rotate(150 50 50)"/><use href="#pet" transform="rotate(180 50 50)"/>
+        <use href="#pet" transform="rotate(210 50 50)"/><use href="#pet" transform="rotate(240 50 50)"/>
+        <use href="#pet" transform="rotate(270 50 50)"/><use href="#pet" transform="rotate(300 50 50)"/>
+        <use href="#pet" transform="rotate(330 50 50)"/>
+      </g>
+    </symbol>
+    <symbol id="vine" viewBox="0 0 100 160">
+      <g fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round">
+        <path d="M50 160 C50 120 30 110 50 80 C70 50 50 30 50 0"/>
+        <path d="M50 130 C30 124 24 110 30 98 C42 104 48 116 50 130Z"/>
+        <path d="M50 105 C70 99 76 85 70 73 C58 79 52 91 50 105Z"/>
+        <path d="M50 78 C32 72 26 58 32 46 C44 52 49 64 50 78Z"/>
+        <path d="M50 52 C66 46 72 34 66 24 C56 30 51 40 50 52Z"/>
+        <circle cx="50" cy="8" r="3"/><circle cx="30" cy="98" r="1.4"/><circle cx="70" cy="73" r="1.4"/>
+      </g>
+    </symbol>
+    <symbol id="flourish" viewBox="0 0 200 20">
+      <g fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round">
+        <path d="M5 10 H80 M120 10 H195"/>
+        <path d="M80 10 C88 2 96 2 100 10 C104 18 112 18 120 10"/>
+        <circle cx="100" cy="10" r="2" fill="currentColor"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ 1. CINEMATIC OPENING ============ -->
+<section id="opening" class="opening" aria-label="Invitation opening">
+  <div class="op-glow"></div>
+  <div class="op-bokeh" aria-hidden="true"></div>
+  <div class="op-vignette"></div>
+  <div class="op-fabric f1"></div><div class="op-fabric f2"></div>
+
+  <div class="op-stage">
+    <p class="op-eyebrow">Momentra Creatives presents</p>
+
+    <button class="envelope" id="envelope" aria-label="Open the wedding invitation">
+      <span class="env-shadow"></span>
+      <span class="env-back"></span>
+      <span class="env-letter">
+        <svg class="env-mandala"><use href="#mandala"/></svg>
+        <small>Together with their families</small>
+        <b>Aarav <i>&</i> Ishita</b>
+        <em>request the pleasure of your company</em>
+      </span>
+      <span class="env-front"></span>
+      <span class="env-folds" aria-hidden="true">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="envFl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+            <linearGradient id="envFr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></linearGradient>
+            <linearGradient id="envFb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".02"/></linearGradient>
+          </defs>
+          <path d="M0 0 L150 116 L0 200Z" fill="url(#envFl)"/>
+          <path d="M300 0 L150 116 L300 200Z" fill="url(#envFr)"/>
+          <path d="M0 200 L150 116 L300 200Z" fill="url(#envFb)"/>
+          <path d="M0 200 L150 116 L300 200 M0 0 L150 116 L300 0" fill="none" stroke="#e7c97a" stroke-opacity=".4" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </span>
+      <span class="env-flap"></span>
+      <span class="env-sheen" aria-hidden="true"></span>
+      <span class="seal" aria-hidden="true">
+        <span class="seal-ring"></span>
+        <span class="seal-mono">A<i>&</i>I</span>
+      </span>
+    </button>
+
+    <p class="op-prompt"><span>Tap the seal to open</span></p>
+    <p class="op-names">You are cordially invited</p>
+  </div>
+  <div class="op-flash"></div>
+</section>
+
+<main id="story" class="story" aria-hidden="true">
+
+<!-- ============ 2. PALACE REVEAL ============ -->
+<section id="palace" class="palace">
+  <div class="pal-sky"></div>
+  <div class="pal-layer l1" data-depth="0.08"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"><use href="#hills-far"/></svg></div>
+  <div class="pal-layer l2" data-depth="0.16"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"><use href="#hills-near"/></svg></div>
+  <div class="pal-layer l3" data-depth="0.26">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" id="palaceSvg">
+      <defs>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c986"/><stop offset="1" stop-color="#8a5a2a"/></linearGradient>
+        <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1420" stop-opacity=".9"/><stop offset="1" stop-color="#14050a"/></linearGradient>
+        <radialGradient id="winG"><stop offset="0" stop-color="#fff2c4"/><stop offset="1" stop-color="#ffb347"/></radialGradient>
+        <g id="hills-far"><path d="M0 420 L90 360 L170 400 L260 340 L360 395 L470 335 L580 390 L680 345 L800 400 V600 H0Z" fill="#3a1220" opacity=".75"/></g>
+        <g id="hills-near"><path d="M0 470 L120 410 L230 455 L340 400 L450 450 L570 405 L690 455 L800 420 V600 H0Z" fill="#240a14"/></g>
+        <g id="chhatri">
+          <rect x="-14" y="0" width="28" height="4" fill="#c9a24e"/>
+          <rect x="-11" y="-22" width="3" height="22" fill="#d7b66a"/><rect x="8" y="-22" width="3" height="22" fill="#d7b66a"/>
+          <path d="M-14 -22 Q0 -46 14 -22Z" fill="url(#wallG)"/>
+          <rect x="-0.8" y="-54" width="1.6" height="10" fill="#f0d98c"/>
+        </g>
+      </defs>
+      <g id="palaceBody">
+        <rect x="90" y="360" width="140" height="130" fill="url(#wallG)"/>
+        <rect x="570" y="360" width="140" height="130" fill="url(#wallG)"/>
+        <!-- towers -->
+        <rect x="150" y="300" width="46" height="190" fill="url(#wallG)"/>
+        <rect x="604" y="300" width="46" height="190" fill="url(#wallG)"/>
+        <rect x="290" y="270" width="220" height="220" fill="url(#wallG)"/>
+        <rect x="240" y="330" width="320" height="160" fill="url(#wallG)"/>
+        <!-- domes -->
+        <path d="M335 270 Q400 150 465 270Z" fill="url(#wallG)"/>
+        <rect x="398.8" y="130" width="2.4" height="30" fill="#f0d98c"/><circle cx="400" cy="128" r="4" fill="#f0d98c"/>
+        <path d="M150 300 Q173 250 196 300Z" fill="url(#wallG)"/>
+        <path d="M604 300 Q627 250 650 300Z" fill="url(#wallG)"/>
+        <g class="chhatris"></g>
+        <!-- illuminated arches (generated) -->
+        <g id="windows"></g>
+        <!-- grand door -->
+        <path d="M372 490 V420 Q400 370 428 420 V490Z" fill="url(#winG)" class="win"/>
+        <rect x="60" y="486" width="680" height="6" fill="#c9a24e" opacity=".9"/>
+      </g>
+      <!-- reflection -->
+      <rect x="0" y="492" width="800" height="108" fill="url(#waterG)"/>
+      <g opacity=".22" transform="translate(0 984) scale(1 -1)" style="mix-blend-mode:screen"><use href="#palaceBody"/></g>
+      <rect x="0" y="492" width="800" height="108" fill="url(#waterG)" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="pal-fog fog1"></div><div class="pal-fog fog2"></div>
+  <div class="pal-lightrays"></div>
+  <div class="pal-text">
+    <p class="kicker rv">With the blessings of our families</p>
+    <h2 class="pal-title rv" data-split>Welcome to a<br>royal celebration</h2>
+    <svg class="flourish rv"><use href="#flourish"/></svg>
+    <p class="pal-sub rv">Udaipur · Rajasthan · February 2027</p>
+  </div>
+  <a href="#couple" class="scroll-cue" aria-label="Scroll to continue"><span></span></a>
+</section>
+
+<!-- ============ 3. COUPLE ============ -->
+<section id="couple" class="couple">
+  <svg class="bgmandala m1" data-speed="-0.05"><use href="#mandala"/></svg>
+  <div class="couple-inner">
+    <p class="kicker rv">Together with their families</p>
+    <div class="portrait rv">
+      <div class="arch arch-back" data-speed="0.06"></div>
+      <div class="arch arch-main" data-img-slot="couple-portrait">
+        <img src="assets/images/couple2.png" alt="Aarav and Ishita, smiling, standing together beneath a sandstone arch" width="768" height="953" decoding="async">
+      </div>
+      <div class="arch arch-line"></div>
+    </div>
+    <h2 class="names" aria-label="Aarav and Ishita">
+      <span class="n1 rv" data-split>Aarav</span>
+      <span class="amp rv">&</span>
+      <span class="n2 rv" data-split>Ishita</span>
+    </h2>
+    <p class="invite rv">request the honour of your presence<br>as they begin their forever</p>
+    <svg class="flourish rv"><use href="#flourish"/></svg>
+    <div class="date rv">
+      <span>February</span><b>12</b><span>2027 · Friday</span>
+    </div>
+    <div class="countdown rv" id="countdown" aria-live="off">
+      <div><b id="cd-d">00</b><small>Days</small></div>
+      <div><b id="cd-h">00</b><small>Hours</small></div>
+      <div><b id="cd-m">00</b><small>Minutes</small></div>
+      <div><b id="cd-s">00</b><small>Seconds</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CELEBRATIONS ============ -->
+<section id="events" class="events">
+  <header class="ev-intro">
+    <svg class="ev-intro-mandala" aria-hidden="true"><use href="#mandala"/></svg>
+    <p class="kicker rv">Four chapters of joy</p>
+    <h2 class="h-script rv">The Celebrations</h2>
+    <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+    <p class="ev-intro-note rv">Three days, four ceremonies — each one a page in our story.</p>
+  </header>
+
+  <article class="chapter ch-haldi" style="--prev:#5a0f22">
+    <div class="ch-atmos" aria-hidden="true"><i></i><i></i></div>
+    <div class="ch-inner">
+      <div class="ev-vis rv" data-speed="0.03">
+        <div class="ev-img" data-img-slot="haldi">
+          <img src="assets/images/haldi1.png" alt="The bride enjoying her Haldi ceremony amid marigolds in a palace courtyard" width="928" height="1152" decoding="async">
+          <svg class="orn" aria-hidden="true"><use href="#mandala"/></svg>
+          <span class="slot-note">Haldi image</span>
+        </div>
+      </div>
+      <div class="ch-text">
+        <p class="ch-num rv" aria-hidden="true">I</p>
+        <p class="ch-label rv">Chapter One</p>
+        <h3 class="ch-title" data-split>Haldi</h3>
+        <p class="ch-tag rv">A morning of marigold &amp; laughter</p>
+        <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+        <dl class="ch-details rv">
+          <div><dt>Date</dt><dd>Wed, 10 February 2027</dd></div>
+          <div><dt>Time</dt><dd>10:30 AM</dd></div>
+          <div><dt>Venue</dt><dd>Gulab Bagh Courtyard</dd></div>
+          <div><dt>Attire</dt><dd>Yellow &amp; ivory</dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter ch-mehendi rev" style="--prev:#6f3a10">
+    <div class="ch-atmos" aria-hidden="true"><i></i><i></i></div>
+    <div class="ch-inner">
+      <div class="ev-vis rv" data-speed="-0.03">
+        <div class="ev-img" data-img-slot="mehendi">
+          <img src="assets/images/mehendi2.png" alt="The bride in an emerald lehenga with henna at a Mehendi celebration" loading="lazy" decoding="async">
+          <svg class="orn vine" aria-hidden="true"><use href="#vine"/></svg>
+          <span class="slot-note">Mehendi image</span>
+        </div>
+      </div>
+      <div class="ch-text">
+        <p class="ch-num rv" aria-hidden="true">II</p>
+        <p class="ch-label rv">Chapter Two</p>
+        <h3 class="ch-title" data-split>Mehendi</h3>
+        <p class="ch-tag rv">Henna, stories &amp; golden hour</p>
+        <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+        <dl class="ch-details rv">
+          <div><dt>Date</dt><dd>Wed, 10 February 2027</dd></div>
+          <div><dt>Time</dt><dd>4:00 PM</dd></div>
+          <div><dt>Venue</dt><dd>Sheesh Mahal Terrace</dd></div>
+          <div><dt>Attire</dt><dd>Emerald &amp; sage</dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter ch-sangeet" style="--prev:#123a2a">
+    <div class="ch-atmos" aria-hidden="true"><i></i><i></i></div>
+    <div class="ch-inner">
+      <div class="ev-vis rv" data-speed="0.03">
+        <div class="ev-img" data-img-slot="sangeet">
+          <img src="assets/images/sangeet1-selected.png" alt="Aarav and Ishita sharing a moment together beneath chandeliers at their Sangeet" decoding="async">
+          <span class="lights" aria-hidden="true"></span>
+          <span class="slot-note">Sangeet image</span>
+        </div>
+      </div>
+      <div class="ch-text">
+        <p class="ch-num rv" aria-hidden="true">III</p>
+        <p class="ch-label rv">Chapter Three</p>
+        <h3 class="ch-title" data-split>Sangeet</h3>
+        <p class="ch-tag rv">An evening of music, dance &amp; chandeliers</p>
+        <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+        <dl class="ch-details rv">
+          <div><dt>Date</dt><dd>Thu, 11 February 2027</dd></div>
+          <div><dt>Time</dt><dd>7:30 PM</dd></div>
+          <div><dt>Venue</dt><dd>Durbar Hall</dd></div>
+          <div><dt>Attire</dt><dd>Jewel tones</dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="chapter ch-wedding rev" style="--prev:#2a0f45">
+    <div class="ch-atmos" aria-hidden="true"><i></i><i></i></div>
+    <div class="ch-inner">
+      <div class="ev-vis rv" data-speed="-0.03">
+        <div class="ev-img" data-img-slot="wedding">
+          <img src="assets/images/wedding-ceremony-selected.png" alt="Aarav and Ishita seated together during their wedding ceremony around the sacred fire" decoding="async">
+          <svg class="orn" aria-hidden="true"><use href="#mandala"/></svg>
+          <span class="slot-note">Wedding image</span>
+        </div>
+      </div>
+      <div class="ch-text">
+        <p class="ch-num rv" aria-hidden="true">IV</p>
+        <p class="ch-label rv">Chapter Four</p>
+        <h3 class="ch-title" data-split>The Wedding</h3>
+        <p class="ch-tag rv">Pheras beneath a thousand lamps</p>
+        <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+        <dl class="ch-details rv">
+          <div><dt>Date</dt><dd>Fri, 12 February 2027</dd></div>
+          <div><dt>Time</dt><dd>6:30 PM · Baraat 5:45</dd></div>
+          <div><dt>Venue</dt><dd>Rang Mahal Palace Lawns</dd></div>
+          <div><dt>Attire</dt><dd>Regal burgundy &amp; gold</dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 5. OUR STORY ============ -->
+<section id="memories" class="memories">
+  <div class="mem-glow g1" aria-hidden="true"></div>
+  <div class="mem-glow g2" aria-hidden="true"></div>
+
+  <header class="story-intro">
+    <svg class="story-mandala" aria-hidden="true"><use href="#mandala"/></svg>
+    <p class="kicker rv">Our story</p>
+    <h2 class="h-script rv">How it began</h2>
+    <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+    <p class="story-lede rv">Some love stories arrive with thunder. Ours arrived quietly — over a cup of chai, a few late-night letters, and a promise made beneath a sky full of stars.</p>
+  </header>
+
+  <div class="journey">
+    <p class="sub-kicker rv">The journey</p>
+    <ol class="timeline" id="timeline">
+      <li class="ms">
+        <span class="ms-dot" aria-hidden="true"></span>
+        <div class="ms-photo rv" data-speed="0.03">
+          <div class="photo p-tall" data-img-slot="story-1"><img src="assets/images/story1-selected.png" alt="Aarav and Ishita laughing together on a historic Udaipur street" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="ms-text rv">
+          <em class="ms-year">2019</em>
+          <h3>The first meeting</h3>
+          <p>A crowded café, a rainy evening, and a conversation that neither of us wanted to end.</p>
+        </div>
+      </li>
+      <li class="ms">
+        <span class="ms-dot" aria-hidden="true"></span>
+        <div class="ms-photo rv" data-speed="-0.03">
+          <div class="photo p-wide" data-img-slot="story-2"><img src="assets/images/story2.png" alt="Aarav and Ishita sharing a relaxed conversation over coffee" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="ms-text rv">
+          <em class="ms-year">2021</em>
+          <h3>Letters across cities</h3>
+          <p>Two cities, a thousand messages, and a quiet certainty that grew a little with every one.</p>
+        </div>
+      </li>
+      <li class="ms">
+        <span class="ms-dot" aria-hidden="true"></span>
+        <div class="ms-photo rv" data-speed="0.03">
+          <div class="photo p-tall" data-img-slot="story-3"><img src="assets/images/story3.png" alt="Aarav and Ishita together on a terrace at sunset" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="ms-text rv">
+          <em class="ms-year">2023</em>
+          <h3>The mountain promise</h3>
+          <p>At the edge of the Himalayas, a question, a yes, and a sky that kept our secret.</p>
+        </div>
+      </li>
+      <li class="ms ms-last">
+        <span class="ms-dot" aria-hidden="true"></span>
+        <div class="ms-photo rv" data-speed="-0.03">
+          <div class="photo p-wide" data-img-slot="story-4"><img src="assets/images/story4.png" alt="Aarav and Ishita standing together beside a calm lake at sunset" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="ms-text rv">
+          <em class="ms-year">2027</em>
+          <h3>Forever begins</h3>
+          <p>With the blessings of our families, we begin the next chapter — and we want you beside us.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="gallery-wrap">
+    <header class="gallery-head">
+      <p class="kicker rv">Memories we carry</p>
+      <h2 class="h-script rv">Moments, kept</h2>
+    </header>
+    <div class="gallery">
+      <figure class="g g1 rv"><div class="frame tilt-l" data-speed="0.04"><div class="photo art1" data-img-slot="memory-1"><img src="assets/images/memory1-selected.png" alt="Memory 1" decoding="async"></div></div><figcaption>The rain that stayed</figcaption></figure>
+      <figure class="g g2 rv"><div class="frame tilt-r" data-speed="-0.03"><div class="photo art2" data-img-slot="memory-2"><img src="assets/images/memory2-selected.png" alt="Memory 2" decoding="async"></div></div><figcaption>Quiet evenings</figcaption></figure>
+      <figure class="g g3 rv"><div class="frame tilt-r" data-speed="0.03"><div class="photo art3" data-img-slot="memory-3"><img src="assets/images/memory3-selected.png" alt="Memory 3" decoding="async"></div></div><figcaption>Above the clouds</figcaption></figure>
+      <figure class="g g4 rv"><div class="frame tilt-l" data-speed="-0.04"><div class="photo art4" data-img-slot="memory-4"><img src="assets/images/memory4-selected.png" alt="Memory 4" decoding="async"></div></div><figcaption>Our festival of lights</figcaption></figure>
+      <figure class="g g5 rv"><div class="frame tilt-l" data-speed="0.03"><div class="photo art5" data-img-slot="memory-5"><img src="assets/images/memory5-selected.png" alt="Memory 5" decoding="async"></div></div><figcaption>Laughing, always</figcaption></figure>
+      <figure class="g g6 rv"><div class="frame tilt-r" data-speed="-0.03"><div class="photo art6" data-img-slot="memory-6"><img src="assets/images/memory6-selected.png" alt="Memory 6" decoding="async"></div></div><figcaption>Home is you</figcaption></figure>
+    </div>
+    <p class="story-quote rv">“And so, with grateful hearts, we begin.”</p>
+  </div>
+</section>
+
+<!-- ============ 6. VENUE ============ -->
+<section id="venue" class="venue">
+  <div class="vn-glow" aria-hidden="true"></div>
+
+  <header class="vn-intro">
+    <p class="kicker rv">The venue</p>
+    <h2 class="h-script rv">Where we celebrate</h2>
+    <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+    <p class="vn-lede rv">Beneath carved marble arches and a sky of a thousand lamps, a palace by the water opens its gates for us.</p>
+  </header>
+
+  <div class="vn-stage">
+    <figure class="vn-hero rv">
+      <div class="vn-frame" data-img-slot="venue">
+        <div class="vn-art" aria-hidden="true">
+          <div class="vn-sky"></div>
+          <svg class="vn-palace" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" data-speed="0.05"><use href="#palaceBody"/></svg>
+          <div class="vn-mist"></div>
+        </div>
+        <img src="assets/images/palace.png" alt="Rang Mahal Palace illuminated at night with a petal-strewn aisle and lanterns" width="480" height="320" decoding="async">
+        <figcaption class="vn-cap">
+          <span>Rang Mahal Palace</span>
+          <em>Udaipur, Rajasthan</em>
+        </figcaption>
+      </div>
+      <i class="vn-corner tl" aria-hidden="true"></i><i class="vn-corner br" aria-hidden="true"></i>
+    </figure>
+
+    <div class="vn-details">
+      <div class="vn-block rv">
+        <p class="vn-label">Venue</p>
+        <h3 class="vn-name">Rang Mahal Palace</h3>
+        <address class="vn-addr">
+          Lake Pichola Road, City Palace Complex<br>
+          Udaipur, Rajasthan 313001<br>
+          India
+        </address>
+        <p class="vn-note">45 minutes from Maharana Pratap Airport (UDR)<br>Valet &amp; shuttle service available for all guests.</p>
+      </div>
+
+      <div class="vn-block vn-when rv">
+        <p class="vn-label">Date &amp; time</p>
+        <div class="vn-date">
+          <b>12</b>
+          <span><i>February 2027</i><i>Friday</i></span>
+        </div>
+        <ul class="vn-times">
+          <li><span>Baraat</span><b>5:45 PM</b></li>
+          <li><span>Ceremony</span><b>6:30 PM</b></li>
+          <li><span>Dinner &amp; dancing</span><b>8:30 PM</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vn-cta rv">
+      <a class="btn vn-btn" id="venueMap" href="https://www.google.com/maps/search/?api=1&query=Rang+Mahal+Palace+Udaipur+Rajasthan" target="_blank" rel="noopener">
+        <svg class="pin" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span>View Location</span>
+      </a>
+      <p class="vn-hint">Opens in Google Maps</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. RSVP ============ -->
+<section id="rsvp" class="rsvp">
+  <svg class="bgmandala m2" data-speed="0.05"><use href="#mandala"/></svg>
+  <div class="rs-glow"></div>
+  <div class="rs-wrap">
+    <header class="rs-intro">
+      <p class="kicker rv">RSVP</p>
+      <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+      <h2 class="rs-title rv">We would be delighted<br>to have you</h2>
+      <p class="rs-lede rv">Your presence will make our celebration complete. Please let us know whether you will be joining us, and we shall save a place for you.</p>
+      <p class="rs-by rv">Kindly reply by 15 January 2027</p>
+    </header>
+
+    <div class="rs-panel rv">
+      <i class="rs-corner tl"></i><i class="rs-corner tr"></i><i class="rs-corner bl"></i><i class="rs-corner br"></i>
+
+      <form id="rsvpForm" class="rs-form" novalidate>
+        <div class="rs-field" id="fName">
+          <input id="rName" name="name" type="text" placeholder=" " autocomplete="name" required>
+          <label for="rName">Guest name</label>
+          <span class="rs-err" role="alert">Please tell us your name</span>
+        </div>
+
+        <fieldset class="rs-attend" id="fAttend">
+          <legend>Will you attend?</legend>
+          <label><input type="radio" name="attend" value="yes"><span>Joyfully Accept</span></label>
+          <label><input type="radio" name="attend" value="no"><span>Regretfully Decline</span></label>
+          <span class="rs-err" role="alert">Please choose one to continue</span>
+        </fieldset>
+
+        <div class="rs-guests" id="guestsRow">
+          <div class="rs-guests-in">
+            <span id="gLabel">Number of guests</span>
+            <div class="rs-step" role="group" aria-labelledby="gLabel">
+              <button type="button" id="gMinus" aria-label="Fewer guests">&minus;</button>
+              <output id="gCount" aria-live="polite">1</output>
+              <button type="button" id="gPlus" aria-label="More guests">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-field rs-msg">
+          <textarea id="rMsg" name="msg" rows="2" maxlength="300" placeholder=" "></textarea>
+          <label for="rMsg">A message for the couple (optional)</label>
+        </div>
+
+        <button class="btn btn-solid rs-submit" type="submit"><span>Send my response</span></button>
+      </form>
+
+      <div class="rs-done" id="rsvpDone" hidden tabindex="-1">
+        <svg viewBox="0 0 64 64" class="done-mark" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="url(#goldG)" stroke-width="1.4"/><path d="M20 33 l8 8 16-18" fill="none" stroke="url(#goldG)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 id="doneTitle">Thank you</h3>
+        <p id="doneText"></p>
+        <p class="rs-demo">This is a preview of the invitation. Your response has not been saved or sent to the couple.</p>
+        <button class="rs-link" id="rsvpEdit" type="button">Change my response</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FINAL SCENE ============ -->
+<section id="finale" class="finale">
+  <div class="fin-sky"></div>
+  <div class="fin-stars"></div>
+  <div class="fin-moon"></div>
+  <div class="fin-lamps"><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="fin-palace" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"><use href="#palaceBody"/></svg>
+  <div class="pal-fog fog1"></div>
+  <div class="fin-halo" aria-hidden="true"></div>
+  <svg class="bgmandala fin-mandala" data-speed="0.04" aria-hidden="true"><use href="#mandala"/></svg>
+  <div class="fin-text">
+    <p class="kicker rv">Until we meet</p>
+    <p class="fin-line rv">with love</p>
+    <svg class="flourish rv" aria-hidden="true"><use href="#flourish"/></svg>
+    <h2 class="fin-names rv" aria-label="Aarav and Ishita">
+      <span class="fn fn-a" data-edit="groom">Aarav</span>
+      <span class="fn-amp" aria-hidden="true">&amp;</span>
+      <span class="fn fn-b" data-edit="bride">Ishita</span>
+    </h2>
+    <p class="fin-date rv" data-edit="date">12 · 02 · 2027</p>
+    <p class="fin-place rv">Rang Mahal Palace &middot; Udaipur</p>
+    <p class="fin-msg rv">Your presence will be the most beautiful gift of all. With love, laughter and blessings &mdash; we cannot wait to celebrate with you.</p>
+    <span class="fin-seal rv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+  </div>
+  <footer class="signature">
+    <span>Invitation experience crafted by</span>
+    <a href="#" aria-label="Momentra Creatives"><b>Momentra</b> Creatives</a>
+  </footer>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
